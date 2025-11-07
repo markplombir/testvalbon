@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MalboAPP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffebf3 0%, #fff5f9 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .welcome-text {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #e91e63;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .download-link {
+            font-size: 1.5rem;
+            color: #ff4081;
+            text-decoration: none;
+            padding: 15px 40px;
+            border: 2px solid #ff4081;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out 0.3s both;
+            margin-bottom: 40px;
+        }
+
+        .download-link:hover {
+            background: #ff4081;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 64, 129, 0.3);
+        }
+
+        .features {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            min-width: 150px;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #e91e63;
+            margin-bottom: 5px;
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #888;
+            margin-top: 20px;
+            animation: fadeInUp 1s ease-out 0.9s both;
+        }
+
+        /* Анимация цветов */
+        .flower {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.7;
+            animation: float 15s infinite linear;
+        }
+
+        .sakura {
+            color: #ffb6c1;
+        }
+
+        .rose {
+            color: #ff69b4;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Декоративные элементы */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .welcome-text {
+                font-size: 2.5rem;
+            }
+            .download-link {
+                font-size: 1.2rem;
+                padding: 12px 30px;
+            }
+            .features {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .feature {
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Анимированные цветы -->
+    <div id="flowers-container"></div>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <h1 class="welcome-text">Welcome To MalboAPP</h1>
+        <a href="#" class="download-link" id="downloadBtn">Download Now</a>
+        
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <div class="feature-title">Безопасно</div>
+                <div class="feature-text">100% защита ваших данных</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-title">Удобно</div>
+                <div class="feature-text">Простой и интуитивный интерфейс</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-title">Качественно</div>
+                <div class="feature-text">Высокое качество исполнения</div>
+            </div>
+        </div>
+
+        <p class="subtitle">Нажмите для загрузки приложения</p>
+    </div>
+
+    <script>
+        // Создание анимированных цветов
+        function createFlowers() {
+            const container = document.getElementById('flowers-container');
+            const flowers = ['🌸', '🌹', '💮', '🏵️', '💐'];
+            const flowerTypes = ['sakura', 'rose'];
+            
+            for (let i = 0; i < 25; i++) {
+                const flower = document.createElement('div');
+                flower.className = `flower ${flowerTypes[Math.floor(Math.random() * flowerTypes.length)]}`;
+                flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                
+                // Случайная позиция и анимация
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                flower.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                flower.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(flower);
+            }
+
+            // Создание сердечек
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Создание страницы загрузки
+        function createDownloadPage() {
+            const downloadPage = `
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Downloading...</title>
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        background: linear-gradient(135deg, #ffebf3 0%, #fff5f9 100%);
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        min-height: 100vh;
+                        margin: 0;
+                    }
+                    .download-container {
+                        text-align: center;
+                        padding: 40px;
+                        background: white;
+                        border-radius: 20px;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                    }
+                    .loading {
+                        font-size: 2rem;
+                        color: #e91e63;
+                        margin-bottom: 20px;
+                    }
+                    .progress-bar {
+                        width: 300px;
+                        height: 10px;
+                        background: #f0f0f0;
+                        border-radius: 5px;
+                        margin: 20px auto;
+                        overflow: hidden;
+                    }
+                    .progress {
+                        width: 0%;
+                        height: 100%;
+                        background: linear-gradient(90deg, #ff4081, #e91e63);
+                        animation: progress 3s ease-in-out forwards;
+                    }
+                    @keyframes progress {
+                        0% { width: 0%; }
+                        100% { width: 100%; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="download-container">
+                    <div class="loading">Waiting to Download</div>
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                    <p>Подготовка вашей загрузки...</p>
+                </div>
+                <script>
+                    setTimeout(() => {
+                        window.location.href = 'https://t.me/+yR9w5FehSekxMzYy';
+                    }, 3000);
+                <\/script>
+            </body>
+            </html>`;
+
+            return downloadPage;
+        }
+
+        // Обработчик клика по ссылке загрузки
+        document.getElementById('downloadBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Открываем страницу загрузки
+            const downloadWindow = window.open('', '_blank');
+            downloadWindow.document.write(createDownloadPage());
+        });
+
+        // Инициализация
+        window.onload = function() {
+            createFlowers();
+        };
+    </script>
+</body>
+</html>
